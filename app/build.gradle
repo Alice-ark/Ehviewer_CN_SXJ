@@ -68,7 +68,10 @@ android {
         //noinspection ExpiredTargetSdkVersion
         targetSdkVersion 30
         versionCode 111
-        versionName "2.0.2.11"
+        // ★ 个性化改造：跟上游 2.0.2.11 对齐，但加 -a 后缀区分我们自己的构建。
+        //   versionCode 保持 111 与上游一致（上游 2.0.2.7→2.0.2.11 都没改），
+        //   同 versionCode + 同签名证书 ⇒ 可直接覆盖安装。
+        versionName "2.0.2.11-a"
         vectorDrawables.useSupportLibrary = true
         resourceConfigurations += ['zh', 'zh-rCN', 'zh-rHK', 'zh-rTW', 'es', 'ja', 'ko', 'fr', 'de', 'th']
         testOptions.unitTests.includeAndroidResources = true
