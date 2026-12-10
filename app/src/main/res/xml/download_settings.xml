@@ -29,6 +29,12 @@
         android:title="@string/settings_download_torrent_save_path"
         app:iconSpaceReserved="false" />
 
+    <!-- ★ 个性化改造：档案 zip 保存路径（上游固定在 <外部>/EhViewer/archiver/） -->
+    <Preference
+        android:key="archiver_save_path"
+        android:title="@string/settings_download_archiver_save_path"
+        app:iconSpaceReserved="false" />
+
     <com.hippo.preference.SwitchPreference
         android:defaultValue="false"
         android:key="media_scan"

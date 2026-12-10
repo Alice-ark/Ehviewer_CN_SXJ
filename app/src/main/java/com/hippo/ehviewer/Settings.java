@@ -851,6 +851,26 @@ public class Settings {
         return path == null || path.length() == 0;
     }
 
+    // ★ 个性化改造：档案 zip 保存路径（委托 AppConfig，因为它已被 AppConfig 以外的地方复用）
+    //   默认值 = 上游的 <外部>/EhViewer/archiver/；未设置时返回 null。
+    public static void putArchiverSavePath(@Nullable String path) {
+        if (path == null || path.length() == 0) {
+            putString(AppConfig.KEY_ARCHIVER_SAVE_PATH, null);
+        } else {
+            putString(AppConfig.KEY_ARCHIVER_SAVE_PATH, path);
+        }
+    }
+
+    @NonNull
+    public static String getArchiverSavePathDisplay() {
+        File dir = AppConfig.getArchiverSaveDir();
+        return dir != null ? dir.getAbsolutePath() : "";
+    }
+
+    public static boolean isArchiverSavePathDefault() {
+        return !AppConfig.isArchiverSavePathCustom();
+    }
+
     public static boolean getMediaScan() {
         return getBoolean(KEY_MEDIA_SCAN, DEFAULT_MEDIA_SCAN);
     }

@@ -689,6 +689,7 @@
     <string name="settings_download_torrent_save_path_reset">Reset to default</string>
     <string name="settings_download_torrent_save_path_reset_message">Reset torrent save path to default?\n\n%s</string>
     <string name="settings_download_torrent_save_path_not_writable">Directory not writable</string>
+    <string name="settings_download_archiver_save_path">Archive save path</string>
     <string name="settings_download_invalid_download_location">Invalid download location</string>
     <string name="settings_download_cant_get_download_location">Can\'t get download location</string>
     <string name="settings_download_pick_dir_kk">On Android 4.4+, apps can\'t write any data on your external SD card, unless you root the system and apply a patch. But &lt;SD card&gt;/Android/data/com.hippo.ehviewer is an exception. It is writable for this app.</string>

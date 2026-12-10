@@ -19,6 +19,7 @@ package com.hippo.ehviewer;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Environment;
+import android.preference.PreferenceManager;
 import androidx.annotation.Nullable;
 import com.hippo.ehviewer.client.exception.ParseException;
 import com.hippo.util.ReadableTime;
@@ -165,6 +166,55 @@ public class AppConfig {
         } else {
             return null;
         }
+    }
+
+    // ★ 个性化改造：档案 zip 保存路径可自定义
+    //   上游 AppConfig.ARCHIVER 固定成 <外部>/EhViewer/archiver/，EhConfig.ARCHIVER_PATH
+    //   （"Ehviewer/Archiver/"）是**死常量**（全仓无使用点），两处不一致也没人清理。
+    //   这里直接读 SharedPreferences，不走 Settings（Settings 已 import AppConfig，
+    //   反向 import 会形成循环依赖）。
+    public static final String KEY_ARCHIVER_SAVE_PATH = "archiver_save_path";
+
+    /**
+     * 自定义的档案 zip 目录；未设置或不可用时返回 null（调用方应回退到默认链）。
+     */
+    @Nullable
+    public static File getCustomArchiverDir() {
+        if (sContext == null) {
+            return null;
+        }
+        String path = null;
+        try {
+            path = PreferenceManager.getDefaultSharedPreferences(sContext)
+                    .getString(KEY_ARCHIVER_SAVE_PATH, null);
+        } catch (ClassCastException e) {
+            // 值类型不对，按未设置处理
+        }
+        if (path == null || path.length() == 0) {
+            return null;
+        }
+        File dir = new File(path);
+        return FileUtils.ensureDirectory(dir) ? dir : null;
+    }
+
+    /**
+     * 档案 zip 的实际存放目录。
+     * 优先级：自定义目录 → 外部 <EhViewer>/archiver/ → 内部 cacheDir/archiver/
+     * （后两级与上游行为完全一致，保证自定义失败时仍能下载）
+     */
+    @Nullable
+    public static File getArchiverSaveDir() {
+        File custom = getCustomArchiverDir();
+        if (custom != null) {
+            return custom;
+        }
+        File dir = getExternalArchiverDir();
+        return dir != null ? dir : getArchiverDir();
+    }
+
+    /** 是否正在使用自定义档案路径（UI 用来决定要不要显示「恢复默认」） */
+    public static boolean isArchiverSavePathCustom() {
+        return getCustomArchiverDir() != null;
     }
 
     @Nullable

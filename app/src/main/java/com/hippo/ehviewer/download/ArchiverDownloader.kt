@@ -379,7 +379,8 @@ class ArchiverDownloader private constructor(appContext: Context) {
     }
 
     private fun resolveZipFile(fileName: String): File? {
-        val dir = AppConfig.getExternalArchiverDir() ?: AppConfig.getArchiverDir() ?: return null
+        // ★ 个性化改造：优先自定义目录，失败时回退默认链（外部 → 内部 cacheDir）
+        val dir = AppConfig.getArchiverSaveDir() ?: return null
         return File(dir, "$fileName.zip")
     }
 
