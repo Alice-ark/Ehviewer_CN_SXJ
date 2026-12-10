@@ -1,13 +1,10 @@
 package com.hippo.ehviewer.ui.scene.gallery.detail;
 
-import static com.hippo.ehviewer.client.EhConfig.TORRENT_PATH;
-
 import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.os.Bundle;
-import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
@@ -26,6 +23,7 @@ import androidx.appcompat.app.AlertDialog;
 
 import com.hippo.ehviewer.EhApplication;
 import com.hippo.ehviewer.R;
+import com.hippo.ehviewer.Settings;
 import com.hippo.ehviewer.client.EhClient;
 import com.hippo.ehviewer.client.EhRequest;
 import com.hippo.ehviewer.client.data.TorrentDownloadMessage;
@@ -322,7 +320,8 @@ class TorrentDownloadController {
             try {
                 String url = torrentList[position].url;
                 String name = DownloadTorrentManager.createTorrentFileName(torrentList[position].name, url);
-                String path = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).getPath() + "/" + TORRENT_PATH;
+                // ★ 个性化改造：改为读设置项，默认仍是 Download/Ehviewer/Torrent/
+                String path = Settings.getTorrentSavePath();
                 DownloadTorrentManager downloadTorrentManager = DownloadTorrentManager.get(okHttpClient);
                 if (!EhApplication.addDownloadTorrent(context, url)) {
                     Toast.makeText(context, R.string.downloading, Toast.LENGTH_LONG).show();

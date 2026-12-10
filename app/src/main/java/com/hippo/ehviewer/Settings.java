@@ -24,6 +24,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.net.Uri;
+import android.os.Environment;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import androidx.annotation.DimenRes;
@@ -813,6 +814,42 @@ public class Settings {
 
     public static final String KEY_MEDIA_SCAN = "media_scan";
     private static final boolean DEFAULT_MEDIA_SCAN = false;
+
+    // ★ 个性化改造：种子（.torrent）保存路径
+    //   上游把路径写死成 Download/Ehviewer/Torrent/（EhConfig.TORRENT_PATH），
+    //   且走裸 File 写入、与 Settings.getDownloadLocation() 的 SAF 那套完全无关 ⇒ 无法自定义。
+    //   这里存成纯文件系统路径字符串（不是 SAF Uri），因为 DownloadTorrentManager 用 FileOutputStream。
+    public static final String KEY_TORRENT_SAVE_PATH = "torrent_save_path";
+
+    /** 默认值：系统公共下载目录下的 Ehviewer/Torrent/（与上游行为一致） */
+    @NonNull
+    public static String getDefaultTorrentSavePath() {
+        File dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+        return new File(dir, EhConfig.TORRENT_PATH).getAbsolutePath();
+    }
+
+    @NonNull
+    public static String getTorrentSavePath() {
+        String path = getString(KEY_TORRENT_SAVE_PATH, null);
+        if (path == null || path.length() == 0) {
+            return getDefaultTorrentSavePath();
+        }
+        return path;
+    }
+
+    public static void putTorrentSavePath(@Nullable String path) {
+        if (path == null || path.length() == 0) {
+            putString(KEY_TORRENT_SAVE_PATH, null);
+        } else {
+            putString(KEY_TORRENT_SAVE_PATH, path);
+        }
+    }
+
+    /** 是否还是默认路径（UI 用来决定要不要显示「恢复默认」） */
+    public static boolean isTorrentSavePathDefault() {
+        String path = getString(KEY_TORRENT_SAVE_PATH, null);
+        return path == null || path.length() == 0;
+    }
 
     public static boolean getMediaScan() {
         return getBoolean(KEY_MEDIA_SCAN, DEFAULT_MEDIA_SCAN);

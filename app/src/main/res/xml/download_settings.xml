@@ -23,6 +23,12 @@
         app:allowDividerAbove="true"
         app:iconSpaceReserved="false" />
 
+    <!-- ★ 个性化改造：种子保存路径（上游写死 Download/Ehviewer/Torrent/，不可改） -->
+    <Preference
+        android:key="torrent_save_path"
+        android:title="@string/settings_download_torrent_save_path"
+        app:iconSpaceReserved="false" />
+
     <com.hippo.preference.SwitchPreference
         android:defaultValue="false"
         android:key="media_scan"
